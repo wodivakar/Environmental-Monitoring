@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoTrack - CO₂ Monitor</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍃 EcoTrack System</h1>
+            <h3>Industrial Environmental Monitoring</h3>
+        </header>
+
+        <div class="main-content">
+            <section id="input-section" class="card">
+                <h2>🏭 Operational Data</h2>
+                <div class="form-group">
+                    <label>Select Plant Type</label>
+                    <select id="plantType">
+                        <option value="fertilizer">Fertilizer Plant</option>
+                        <option value="polymer">Polymer Production Plant</option>
+                        <option value="refinery">Petroleum Refinery</option>
+                        <option value="generic">General Chemical Plant</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Coal Consumption (kg/day)</label>
+                    <input type="number" id="coal" placeholder="e.g. 500" min="0" />
+                </div>
+
+                <div class="form-group">
+                    <label>Diesel Consumption (L/day)</label>
+                    <input type="number" id="diesel" placeholder="e.g. 120" min="0" />
+                </div>
+
+                <div class="form-group">
+                    <label>Natural Gas (m³/day)</label>
+                    <input type="number" id="gas" placeholder="e.g. 300" min="0" />
+                </div>
+
+                <div class="btn-group">
+                    <button onclick="calculateCO2()" class="primary-btn">Calculate Footprint</button>
+                    <button onclick="downloadPDF()" class="secondary-btn">Download PDF</button>
+                </div>
+            </section>
+
+            <section id="result-section" class="card">
+                <h2>📊 Emission Analysis</h2>
+                <div id="resultBox">
+                    <p class="placeholder-text">🌱 Enter plant data to generate environmental report.</p>
+                </div>
+            </section>
+        </div>
+
+        <section id="dashboard" class="card full-width">
+            <h2>📈 Environmental Impact Dashboard</h2>
+            <div class="charts-row">
+                <div class="chart-container">
+                    <h3>Emission Trends (7 Days)</h3>
+                    <canvas id="emissionTrendChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Fuel Source Breakdown</h3>
+                    <canvas id="fuelBreakdownChart"></canvas>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"> </script>
+</body>
+</html>
